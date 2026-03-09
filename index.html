@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Lake - O Hub de Dados do Futuro</title>
+    <!-- Modern web font for tech feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for edit icon -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <!-- Interactive Particle Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar">
+        <div class="nav-brand" data-editable>DataLake<span class="neon-text">.core</span></div>
+        <ul class="nav-links">
+            <li><a href="#significado">Significado</a></li>
+            <li><a href="#problemas">Problemas</a></li>
+            <li><a href="#vantagens">Vantagens</a></li>
+            <li><a href="#comparacoes">Comparações</a></li>
+            <li><a href="#conclusao">Conclusão</a></li>
+        </ul>
+        <button id="edit-mode-btn" class="cyber-btn" title="Ativar Modo Edição">
+            <ion-icon name="create-outline"></ion-icon>
+            <span class="btn-text">Modo Edição <span class="status">Off</span></span>
+        </button>
+    </nav>
+
+    <main id="main-content">
+        <!-- Section 1: Significado -->
+        <section id="significado" class="reveal">
+            <div class="section-content text-center">
+                <h1 class="glitch-title" data-text="O QUE É UM DATA LAKE?" data-editable>O QUE É UM DATA LAKE?</h1>
+                <p class="lead-text" data-editable>
+                    Um repositório centralizado que permite armazenar todos os seus dados estruturados, semi-estruturados e não estruturados em qualquer escala.
+                </p>
+                <div class="info-cards single-card">
+                     <div class="cyber-card">
+                         <h3 data-editable>Sem Limites de Formato</h3>
+                         <p data-editable>Armazene dados brutos como textos, imagens, logs de servidores e bancos relacionais sem precisar estruturá-los antes. Essencial para Big Data, Treinamento de IA e Análises Complexas.</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1.5: Ingestion Simulator -->
+        <section id="ingestion-sim" class="reveal">
+             <div class="section-content text-center">
+                 <h2 class="neon-subtitle" data-editable>Simulador de Ingestão de Dados</h2>
+                 <p data-editable>Veja como os dados fluem de diversas fontes para o núcleo do Data Lake.</p>
+                 
+                 <div class="simulator-container">
+                     <div class="data-sources">
+                         <div class="source-node" id="source-api" data-editable>API</div>
+                         <div class="source-node" id="source-db" data-editable>DB</div>
+                         <div class="source-node" id="source-files" data-editable>Arquivos</div>
+                         <div class="source-node" id="source-iot" data-editable>IoT</div>
+                         <div class="source-node" id="source-app" data-editable>Apps</div>
+                     </div>
+                     <div class="data-flow-area" id="data-flow-area">
+                         <!-- Particles will be generated here -->
+                     </div>
+                     <div class="data-lake-core">
+                         <div class="lake-container">
+                             <div class="lake-water" id="lake-water"></div>
+                             <span data-editable>DATA LAKE</span>
+                         </div>
+                     </div>
+                 </div>
+                 <button id="start-sim-btn" class="cyber-btn primary-btn mt-4">Simular Ingestão de Dados</button>
+             </div>
+        </section>
+
+        <!-- Section 2: Problemas -->
+        <section id="problemas" class="reveal">
+            <div class="section-content">
+                <h2 class="neon-subtitle text-center" data-editable>Desafios & Problemas</h2>
+                <div class="card-grid">
+                    <div class="cyber-card warning-card">
+                        <ion-icon name="skull-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Data Swamp (Pântano de Dados)</h3>
+                        <p data-editable>Sem organização, o lago vira um pântano inútil onde a informação se perde e os dados não têm qualidade.</p>
+                    </div>
+                    <div class="cyber-card warning-card">
+                        <ion-icon name="shield-half-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Governança de Dados</h3>
+                        <p data-editable>Manter metadados, catálogo de dados e linhagem é um desafio complexo quando lidamos com petabytes de informação bruta.</p>
+                    </div>
+                    <div class="cyber-card warning-card">
+                        <ion-icon name="lock-closed-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Segurança & Acesso</h3>
+                        <p data-editable>Garantir que os usuários certos tenham acesso aos dados adequados, cumprindo leis como GDPR/LGPD.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Vantagens -->
+        <section id="vantagens" class="reveal">
+            <div class="section-content">
+                <h2 class="neon-subtitle text-center blue-glow" data-editable>Vantagens & Benefícios</h2>
+                <div class="card-grid">
+                    <div class="cyber-card success-card">
+                        <ion-icon name="infinite-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Escalabilidade Massiva</h3>
+                        <p data-editable>Armazene volumes gigantescos de dados a um custo operacional muito menor comparado aos sistemas tradicionais.</p>
+                    </div>
+                    <div class="cyber-card success-card">
+                        <ion-icon name="flash-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Flexibilidade Total</h3>
+                        <p data-editable>Leia os dados em seu formato nativo. Impõe o esquema (schema-on-read) apenas no momento da análise.</p>
+                    </div>
+                    <div class="cyber-card success-card">
+                        <ion-icon name="hardware-chip-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Ideal para Machine Learning</h3>
+                        <p data-editable>Cientistas de dados podem acessar os dados não tratados e treinar modelos preditivos profundos e avançados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Comparações -->
+        <section id="comparacoes" class="reveal">
+            <div class="section-content">
+                <h2 class="neon-subtitle text-center purple-glow" data-editable>Data Lake vs. Outros Paradigmas</h2>
+                <div class="comparison-grid">
+                    <!-- Data Warehouse -->
+                    <div class="compare-row cyber-card">
+                        <div class="compare-col" data-editable>
+                            <h4>Data Lake</h4>
+                            <ul>
+                                <li>Dados Brutos (Raw)</li>
+                                <li>Para Cientistas de Dados (ML/IA)</li>
+                                <li>Schema-on-read (Flexível)</li>
+                                <li>Agilidade alta, armazena tudo logo de início</li>
+                            </ul>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="compare-col" data-editable>
+                            <h4>Data Warehouse</h4>
+                            <ul>
+                                <li>Dados Estruturados, Limpos e Processados</li>
+                                <li>Para BI, Analistas de Negócios</li>
+                                <li>Schema-on-write (Rígido)</li>
+                                <li>Agilidade menor para mudanças, focado em alta performance de relatórios</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Intelligence -->
+                    <div class="compare-row cyber-card">
+                        <div class="compare-col" data-editable>
+                            <h4>Data Lake</h4>
+                            <ul>
+                                <li>Foco em descoberta e exploração</li>
+                                <li>Consultas ad-hoc em dados variados</li>
+                                <li>Armazenamento de longo prazo de dados imutáveis</li>
+                            </ul>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="compare-col" data-editable>
+                            <h4>Business Intelligence (BI)</h4>
+                            <ul>
+                                <li>Foco em relatórios e dashboards predefinidos</li>
+                                <li>Métricas de negócios já estabelecidas (KPIs históricos)</li>
+                                <li>Geralmente consome dados de um Data Warehouse ou Data Mart</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Data Science -->
+                    <div class="compare-row cyber-card">
+                        <div class="compare-col" data-editable>
+                            <h4>Data Lake</h4>
+                            <ul>
+                                <li>O Repositório (A infraestrutura de armazenamento)</li>
+                                <li>Fornece a matéria prima em grande escala e sem filtros</li>
+                                <li>O "Onde" os dados estão</li>
+                            </ul>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="compare-col" data-editable>
+                            <h4>Data Science</h4>
+                            <ul>
+                                <li>A Disciplina (A aplicação de estatística e algoritmos)</li>
+                                <li>Consome do Data Lake para descobrir padrões, treinar ML e prever o futuro</li>
+                                <li>O "Como" extrair valor dos dados</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Big Data -->
+                    <div class="compare-row cyber-card">
+                        <div class="compare-col" data-editable>
+                            <h4>Data Lake</h4>
+                            <ul>
+                                <li>A Arquitetura projetada para guardar a imensidão de dados</li>
+                                <li>Organiza logicamente onde bilhões de arquivos residem</li>
+                            </ul>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="compare-col" data-editable>
+                            <h4>Big Data</h4>
+                            <ul>
+                                <li>O Conceito abrangente (Volume, Velocidade, Variedade)</li>
+                                <li>Um Data Lake é a <strong>solução prática</strong> de armazenamento para os desafios impostos pelo Big Data.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Conclusão -->
+        <section id="conclusao" class="reveal">
+            <div class="section-content text-center">
+                <h2 class="neon-subtitle cyan-glow" data-editable>Conclusão</h2>
+                <div class="cyber-card hero-card">
+                    <p class="final-text" data-editable>
+                        Na era digital, os dados são a moeda mais valiosa. O Data Lake deixou de ser um luxo para se tornar uma <strong>necessidade arquitetural</strong>. Ele quebra os silos das empresas e catalisa a inovação contínua em Big Data, Machine Learning e Análise de Tempo Real. Bem-vindo à fundação do futuro.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p data-editable>© 2026 DataLake Core Educational Project. Construído com estética Cyberpunk.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
