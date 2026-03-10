@@ -88,23 +88,23 @@
                     <div class="cyber-card">
                         <ion-icon name="layers-outline" class="card-icon"></ion-icon>
                         <h3 data-editable>Camada Bruta (Raw / Bronze)</h3>
-                        <p data-editable>Dados armazenados sem qualquer tipo de tratamento. Eles permanecem exatamente como foram coletados das fontes originais. Essa camada funciona como a fonte única da verdade e é usada para auditoria, histórico completo e reprocessamento de dados.</p>
+                        <p data-editable>Dados armazenados exatamente como chegam das fontes, sem qualquer tipo de modificação. Essa camada preserva o estado original das informações e mantém o histórico completo dos dados ingeridos no Data Lake.</p>
                         <br>
-                        <p data-editable><strong>Dica Estratégica:</strong> Nessa camada o dado permanece em sua forma original e não pode ser modificado. Apenas metadados são adicionados, como data e horário de ingestão. Caso ocorra algum erro nas etapas posteriores de limpeza ou processamento, é possível voltar para essa camada e recuperar o dado original.</p>
+                        <p data-editable><strong>Detalhe Técnico:</strong> Nessa camada os dados são imutáveis. Apenas metadados como data e horário de ingestão são adicionados. Isso permite recuperar o dado original caso ocorra erro nas etapas posteriores de limpeza ou processamento.</p>
                     </div>
                     <div class="cyber-card">
                         <ion-icon name="filter-outline" class="card-icon"></ion-icon>
                         <h3 data-editable>Camada Limpa (Clean / Silver)</h3>
-                        <p data-editable>Os dados passam por validação e tratamento básico. São removidas duplicidades, corrigidos formatos incorretos e tratados valores inválidos. Os dados começam a ser padronizados para permitir análises confiáveis.</p>
+                        <p data-editable>Dados passam por validações e padronização. São corrigidos formatos inconsistentes, removidos registros duplicados e tratados valores inválidos para garantir maior qualidade e confiabilidade das informações.</p>
                         <br>
-                        <p data-editable><strong>Dica Estratégica:</strong> Nesse estágio removemos dados inúteis e padronizamos as informações. Por exemplo, se usuários registrarem datas em formatos diferentes como DD/MM/AAAA ou MM/DD/AAAA, o sistema padroniza para o formato ISO AAAA/MM/DD. Também removemos registros duplicados caso um sistema envie a mesma informação mais de uma vez.</p>
+                        <p data-editable><strong>Detalhe Técnico:</strong> Aqui ocorre a padronização dos dados. Por exemplo, datas registradas em formatos diferentes como DD/MM/AAAA ou MM/DD/AAAA são convertidas para um único padrão como ISO (AAAA/MM/DD). Isso evita inconsistências durante análises.</p>
                     </div>
                     <div class="cyber-card">
                         <ion-icon name="prism-outline" class="card-icon"></ion-icon>
                         <h3 data-editable>Camada Curada (Curated / Gold)</h3>
-                        <p data-editable>Dados prontos para consumo por ferramentas de análise. Nessa camada são aplicadas regras de negócio, agregações e enriquecimento de dados. A estrutura é otimizada para Business Intelligence, Analytics e Machine Learning.</p>
+                        <p data-editable>Dados organizados para consumo analítico. Nessa camada são aplicadas regras de negócio e agregações para facilitar consultas, relatórios e análises avançadas.</p>
                         <br>
-                        <p data-editable><strong>Dica Estratégica:</strong> Nessa etapa ocorrem agregações. Em vez de armazenar várias linhas descrevendo cada venda individual, os dados podem ser consolidados para mostrar, por exemplo, quantas vendas ocorreram em um mês. Isso facilita análises e relatórios.</p>
+                        <p data-editable><strong>Detalhe Técnico:</strong> Nessa etapa ocorrem agregações. Em vez de armazenar várias linhas descrevendo cada venda individual, os dados podem ser consolidados em métricas como o total de vendas por mês, simplificando a análise dos resultados.</p>
                     </div>
                 </div>
                 <div class="mt-4 text-center">
