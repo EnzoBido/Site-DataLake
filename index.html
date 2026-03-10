@@ -20,6 +20,7 @@
         <div class="nav-brand" data-editable>DataLake<span class="neon-text">.core</span></div>
         <ul class="nav-links">
             <li><a href="#significado">Significado</a></li>
+            <li><a href="#arquitetura">Arquitetura</a></li>
             <li><a href="#problemas">Problemas</a></li>
             <li><a href="#vantagens">Vantagens</a></li>
             <li><a href="#comparacoes">Comparações</a></li>
@@ -74,6 +75,44 @@
                  </div>
                  <button id="start-sim-btn" class="cyber-btn primary-btn mt-4">Simular Ingestão de Dados</button>
              </div>
+        </section>
+
+        <!-- Section 1.8: Arquitetura em Camadas -->
+        <section id="arquitetura" class="reveal">
+            <div class="section-content">
+                <h2 class="neon-subtitle text-center cyan-glow" data-editable>Arquitetura em Camadas do Data Lake</h2>
+                <p class="lead-text text-center" data-editable>
+                    Para evitar desorganização e manter a qualidade dos dados, os Data Lakes utilizam uma arquitetura em camadas. Cada camada representa um nível diferente de processamento do dado, começando com dados brutos e chegando até dados prontos para análise. Esse modelo também é conhecido como arquitetura Bronze, Silver e Gold.
+                </p>
+                <div class="card-grid">
+                    <div class="cyber-card">
+                        <ion-icon name="layers-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Camada Bruta (Raw / Bronze)</h3>
+                        <p data-editable>Dados armazenados sem qualquer tipo de tratamento. Eles permanecem exatamente como foram coletados das fontes originais. Essa camada funciona como a fonte única da verdade e é usada para auditoria, histórico completo e reprocessamento de dados.</p>
+                        <br>
+                        <p data-editable><strong>Dica Estratégica:</strong> Nessa camada o dado permanece em sua forma original e não pode ser modificado. Apenas metadados são adicionados, como data e horário de ingestão. Caso ocorra algum erro nas etapas posteriores de limpeza ou processamento, é possível voltar para essa camada e recuperar o dado original.</p>
+                    </div>
+                    <div class="cyber-card">
+                        <ion-icon name="filter-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Camada Limpa (Clean / Silver)</h3>
+                        <p data-editable>Os dados passam por validação e tratamento básico. São removidas duplicidades, corrigidos formatos incorretos e tratados valores inválidos. Os dados começam a ser padronizados para permitir análises confiáveis.</p>
+                        <br>
+                        <p data-editable><strong>Dica Estratégica:</strong> Nesse estágio removemos dados inúteis e padronizamos as informações. Por exemplo, se usuários registrarem datas em formatos diferentes como DD/MM/AAAA ou MM/DD/AAAA, o sistema padroniza para o formato ISO AAAA/MM/DD. Também removemos registros duplicados caso um sistema envie a mesma informação mais de uma vez.</p>
+                    </div>
+                    <div class="cyber-card">
+                        <ion-icon name="prism-outline" class="card-icon"></ion-icon>
+                        <h3 data-editable>Camada Curada (Curated / Gold)</h3>
+                        <p data-editable>Dados prontos para consumo por ferramentas de análise. Nessa camada são aplicadas regras de negócio, agregações e enriquecimento de dados. A estrutura é otimizada para Business Intelligence, Analytics e Machine Learning.</p>
+                        <br>
+                        <p data-editable><strong>Dica Estratégica:</strong> Nessa etapa ocorrem agregações. Em vez de armazenar várias linhas descrevendo cada venda individual, os dados podem ser consolidados para mostrar, por exemplo, quantas vendas ocorreram em um mês. Isso facilita análises e relatórios.</p>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <p data-editable class="lead-text" style="font-size: 1.1rem; color: var(--text-muted);">
+                        A separação em camadas é essencial para evitar que o Data Lake se transforme em um Data Swamp, onde os dados ficam desorganizados e sem confiabilidade. Esse problema é explicado com mais detalhes na seção de desafios do site.
+                    </p>
+                </div>
+            </div>
         </section>
 
         <!-- Section 2: Problemas -->

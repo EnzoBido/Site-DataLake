@@ -80,15 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
         radius: 150
     }
 
-    // Autonomous wave properties
-    let autoWave = {
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        radius: 200,
-        angle: 0,
-        speed: 0.02
-    }
-
     window.addEventListener('mousemove', (event) => {
         mouse.x = event.x;
         mouse.y = event.y;
@@ -137,12 +128,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.directionY = -this.directionY;
             }
 
-            // Combine both forces (Mouse and Autonomous Wave)
+            // Mouse interaction logic
             let repelForceX = 0;
             let repelForceY = 0;
             let forceApplied = false;
 
-            // 1. Mouse interaction (Parallax effect) - Only if mouse is on screen
             if (mouse.x != null && mouse.y != null) {
                 let dxMouse = mouse.x - this.x;
                 let dyMouse = mouse.y - this.y;
@@ -157,37 +147,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // 2. Autonomous Wave Interaction
-            let dxAuto = autoWave.x - this.x;
-            let dyAuto = autoWave.y - this.y;
-            let distanceAuto = Math.sqrt(dxAuto*dxAuto + dyAuto*dyAuto);
-            
-            if (distanceAuto < autoWave.radius) {
-                let forceDirectionXAuto = dxAuto / distanceAuto;
-                let forceDirectionYAuto = dyAuto / distanceAuto;
-                // Move gently away from the autonomous point
-                repelForceX -= forceDirectionXAuto * 1.0;
-                repelForceY -= forceDirectionYAuto * 1.0;
-                forceApplied = true;
-            }
-
-            // Apply calculated force or return to base slowly
+            // Apply calculated force from mouse
             if (forceApplied) {
                 this.x += repelForceX;
                 this.y += repelForceY;
-            } else {
-                // Return to base position drifting gently
-                if (this.x !== this.baseX) {
-                    let dx = this.x - this.baseX;
-                    this.x -= dx/50;
-                }
-                if (this.y !== this.baseY) {
-                    let dy = this.y - this.baseY;
-                    this.y -= dy/50;
-                }
             }
             
-            // Standard drift
+            // Standard uniform drift (when not interacted with)
             this.x += this.directionX;
             this.y += this.directionY;
             this.draw();
@@ -233,11 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(animateParticles);
         ctx.clearRect(0,0,innerWidth, innerHeight);
 
-        // Update Autonomous Wave position in a Lissajous curve or circular pattern
-        autoWave.angle += autoWave.speed;
-        autoWave.x = canvas.width / 2 + Math.cos(autoWave.angle) * (canvas.width / 3);
-        autoWave.y = canvas.height / 2 + Math.sin(autoWave.angle * 1.5) * (canvas.height / 3);
-        
         for (let i = 0; i < particlesArray.length; i++) {
             particlesArray[i].update();
         }
